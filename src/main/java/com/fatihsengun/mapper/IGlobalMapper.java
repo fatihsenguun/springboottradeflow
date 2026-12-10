@@ -45,14 +45,27 @@ public interface IGlobalMapper {
 
     List<DtoProduct> toListDtoProduct(List<Product> products);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "products", ignore = true)
     Category toCategoryEntity(DtoCategoryUI dtoCategoryUI);
 
     DtoCategory toDtoCategory(Category category);
 
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "totalAmount", ignore = true)
+    @Mapping(target = "status", ignore = true)
+    @Mapping(target = "orderItemList", ignore = true)
+    @Mapping(target = "orderNumber", ignore = true)
     Order toOrderEntity(DtoOrderUI dtoOrderUI);
 
     DtoOrder toDtoOrder(Order order);
 
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "balance", ignore = true)
+    @Mapping(target = "currency", ignore = true)
+    @Mapping(target = "version", ignore = true)
     Wallet toWalletEntity(DtoWalletUI dtoWalletUI);
 
     DtoWallet toDtoWallet(Wallet wallet);
@@ -61,10 +74,19 @@ public interface IGlobalMapper {
 
     DtoFavorite toDtoFavorite(Favorite favorite);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "user", ignore = true)
     Cart toCartEntity(DtoCartUI dtoCartUI);
 
     DtoCart toDtoCart(Cart cart);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "cart", ignore = true)
+    @Mapping(target = "product", ignore = true)
     CartItem toCartItemEntity(DtoCartItemUI dtoCartItemUI);
 
     DtoCartItem toDtoCartItem(CartItem cartItem);
