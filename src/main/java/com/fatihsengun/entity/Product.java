@@ -35,9 +35,11 @@ public class Product extends BaseEntity {
     private Integer stock;
 
     @Column(name = "total_sales_count", nullable = false, columnDefinition = "int default 0")
+    @Builder.Default
     private Integer totalSalesCount = 0;
 
     @Column(name = "is_deleted", nullable = false, columnDefinition = "boolean default false")
+    @Builder.Default
     private boolean isDeleted = false;
 
     @OneToMany(mappedBy = "product", fetch = FetchType.LAZY)
@@ -52,6 +54,7 @@ public class Product extends BaseEntity {
     private List<Category> categories;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @Builder.Default
     private List<ProductImage> images = new ArrayList<>();
 
 

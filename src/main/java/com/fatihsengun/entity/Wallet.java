@@ -11,7 +11,6 @@ import java.util.UUID;
 @Setter
 @Builder
 @Entity
-@NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "wallets")
 public class Wallet  extends  BaseEntity{
@@ -28,7 +27,11 @@ public class Wallet  extends  BaseEntity{
     private String currency;
 
     @Version
-    private Long version=0L;
+    private Long version;
+
+    public Wallet() {
+        this.version = 0L;
+    }
 
 
 }
